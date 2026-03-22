@@ -15,9 +15,9 @@ pub struct Executor {
 }
 
 impl Executor {
-    pub fn new(config: Config, cycle_time: Duration) -> Self {
+    pub fn new(config: Config) -> Self {
         let monitorables = config.monitorables.into_iter().map(|m| m).collect();
-        Self { monitorables, cycle_time }
+        Self { monitorables, cycle_time: config.cycle_time }
     }
 
     pub async fn run(&self) -> anyhow::Result<Vec<MonitoringResult>> {
