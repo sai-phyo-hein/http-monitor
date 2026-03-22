@@ -1,7 +1,8 @@
 use std::time::Duration;
 use reqwest::Response;
+use serde::{Serialize, Deserialize};
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum Monitorable {
     Status(StatusMonitorable),
     Duration(DurationMonitorable),
@@ -22,7 +23,7 @@ impl Monitorable {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StatusMonitorable {
     url: String,
     expected_status: u16,
@@ -37,7 +38,7 @@ impl StatusMonitorable {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DurationMonitorable {
     url: String,
     max_duration: Duration,
